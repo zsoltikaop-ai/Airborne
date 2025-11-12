@@ -9,7 +9,10 @@
         href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;600&display=swap"
         rel="stylesheet">
     <style>
-        /* --- Intro Animation --- */
+        a {
+            color: #FFA500;
+        }
+
         #intro {
             position: fixed;
             inset: 0;
@@ -76,9 +79,7 @@
             padding: 0;
             font-family: Rajdhani, system-ui, sans-serif;
             background: radial-gradient(ellipse at center, #081223 0%, #02030a 60%);
-            /* blueish-black gradient */
             color: #e0e0e0;
-            /* lighter text for readability */
         }
 
         .stars {
@@ -123,7 +124,8 @@
 
         .subtitle {
             color: var(--muted);
-            text-shadow: 0 0 5px var(--glow);
+            text-shadow: none;
+            /* Removed glow */
             font-size: 14px;
         }
 
@@ -157,15 +159,13 @@
         /* --- Panels --- */
         .panel {
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(0, 0, 0, 0.02));
-            border: 1px solid var(--accent) rgba(255, 255, 255, 0.02);
+            border: 1px solid #FFA500;
             border-radius: 12px;
             padding: 20px;
             opacity: 0;
             transform: translateY(40px);
             transition: all 1s ease;
-            box-shadow: 0 0 15px var(--glow);
         }
-
 
         .panel.visible {
             opacity: 1;
@@ -179,24 +179,25 @@
             margin-bottom: 10px;
         }
 
+        /* Remove glow from non-heading, non-crawl text */
         .lead,
         .list,
-        .attrs {
-            color: var(--muted);
-            margin-top: 6px;
-            line-height: 1.5;
-            text-shadow: 0 0 5px var(--glow);
+        .attrs,
+        .attr,
+        .list b {
+            text-shadow: none;
         }
 
         .lead {
             font-size: 15px;
             line-height: 1.5;
-            color: #d9eefc
+            color: #d9eefc;
         }
 
-        .list b {
-            color: var(--accent);
-            text-shadow: 0 0 8px var(--glow);
+        .list,
+        .attrs {
+            margin-top: 6px;
+            line-height: 1.5;
         }
 
         .attrs {
@@ -211,7 +212,6 @@
             padding: 10px;
             border-radius: 8px;
             font-size: 13px;
-            box-shadow: 0 0 8px var(--glow);
         }
 
         /* --- Crawl --- */
